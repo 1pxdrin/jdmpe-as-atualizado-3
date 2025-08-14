@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JDMpeças</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    .carrinho-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.carrinho-conteudo {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.carrinho-conteudo ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.carrinho-conteudo li {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+  .colaboradores-section {
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .colaboradores-title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #333;
+  }
+
+  .colaboradores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .colaborador-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+  }
+
+  .colaborador-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .colaborador-foto {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+  }
+
+  .colaborador-nome {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .colaborador-cargo {
+    color: #666;
+    font-size: 0.9em;
+  }
+</style>
+  <style>      
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #333;
+    }
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      position: relative;
+    }
+    .icons {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+    .icons span {
+      margin-left: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: white;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #444;
+    }
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .produto {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .produto img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .produto h3 {
+      margin-bottom: 10px;
+      color: #4CAF50;
+    }
+    .produto p {
+      font-size: 14px;
+      color: #666;
+    }
+    .preco {
+      margin: 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+    .btn-comprar {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .btn-comprar:hover {
+      background-color: #45a049;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 40px;
+    }
+    .footer-icons {
+      margin-top: 10px;
+      font-size: 24px;
+    }
+    .footer-icons a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+    .footer-icons a:hover {
+      color: #4CAF50;
+    }
+    .sobre, .contato {
+      margin-top: 40px;
+    }
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      .icons {
+        position: static;
+        margin-top: 10px;
+      }
+    }
+    .login-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .user-icon {
+      width: 20px;
+      height: 20px;
+    }
+    .login-text {
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+    }
+    .promo-banner {
+      background-color: #17d245;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 20px;
+      text-align: center;
+      gap: 15px;
+    }
+    .promo-banner h2 {
+      margin: 0;
+      color: #222;
+      font-size: 22px;
+    }
+    .promo-banner p {
+      margin: 0;
+      color: #333;
+      font-size: 16px;
+    }
+    .promo-icon {
+      width: 40px;
+      height: 40px;
+    }
+    .frete-gratis-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #02a443; /* Verde chamativo */
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    z-index: 9999;
+    border-bottom-right-radius: 8px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  }
+  @media (max-width: 600px) {
+    .frete-gratis-banner {
+      font-size: 14px;
+      padding: 8px 15px;
+    }
+  }
+  </style>
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #333;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .cookie-banner p {
+    margin: 0;
+    padding: 5px 0;
+  }
+  .cookie-banner a {
+    color: #00c851;
+    text-decoration: underline;
+  }
+  .cookie-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .cookie-buttons button {
+    background-color: #00c851;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+  .cookie-buttons button:last-child {
+    background-color: #ff4444;
+  }
+</style>
+</head>
+<body>
+</section>
+  <header>
+    <div class="frete-gratis-banner">
+  🚚 Frete Grátis para todo o Brasil !
+</div>
+    <h1>JDMpeças</h1>
+    <div class="icons">
+      <span title="Pesquisar">🔍</span>
+      <span class="login-area" title="Login">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Usuário" class="user-icon">
+        <span class="login-text">Entrar / Cadastrar</span>
+      </span>
+      <span title="Carrinho">🛒</span>
+    </div>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="#colaboradores">colaboradores</a>
+    </nav>
+  </header>
+  <div class="promo-banner">
+    <img src="https://cdn-icons-png.flaticon.com/512/107/107831.png" alt="Promoção" class="promo-icon">
+    <div>
+      <h2>Super Ofertas!</h2>
+      <p>Até 50% OFF em itens selecionados 🚗💨</p>
+    </div>
+  </div>
+  <section class="meus-pedidos container" id="meus-pedidos">
+  <h2>Meus Pedidos</h2>
+  <table>
+    <thead><tr><th> você </th><th> nao </th><th> Tem </th><th> pedidos </th><th> Ainda </th></tr></thead>
+    <tbody id="lista-pedidos"></tbody>
+  </table>
+</section>
+
+<section class="filtro-produtos container">
+  <h2>Filtrar Produtos</h2>
+  <select id="filtro-marca">
+    <option value="">Estetica</option>
+    <option value="Nissan">rodas</option>
+    <option value="Honda">molas</option>
+    <option value="Toyota">escape</option>
+  </select>
+  <select id="filtro-veiculo">
+    <option value="">Motor</option>
+    <option value="Civic">Baterias</option>
+    <option value="Supra">Cambio</option>
+    <option value="Skyline">Freios</option>
+  </select>
+  <button onclick="aplicarFiltro()">Filtrar</button>
+</section>
+  </nav>
+  </header>
+  <div class="container">
+    <section id="produtos">
+      <h2>Nossos Produtos</h2>
+      <div class="produtos">
+        <div class="produto">
+          <img
+    src="https://http2.mlstatic.com/D_NQ_NP_757678-MLB50236056916_062022-O-kit-filtro-oleo-15w40-ford-ka-10-16-fiesta-10-zetec-rocam.webp"
+    alt="Kit Filtro Óleo 15W40 Ford Ka / Fiesta 1.0 Zetec Rocam"
+  >
+          <h3>Kit filtro de óleo com óleo W-40 e filtro de óleo</h3>
+          <p>Filtro de óleo + óleo lubrificante W-40 para alta performance.</p>
+          <div class="preco">R$ 120,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img src="https://ceramicpower.com.br/wp-content/uploads/2018/04/home_embreagem.jpg" alt="Embreagem de cerâmica">
+          <h3>Kit embreagem cerâmica</h3>
+          <p>Embreagem de alta resistência para melhor desempenho e durabilidade.</p>
+          <div class="preco">R$ 850,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img src="https://down-br.img.susercontent.com/file/sg-11134201-7rdwk-m012odyhqaw3e4" alt="Kit de Molas Esportivas para Kia Sportage">
+          <h3>Kit buchas e molas esportivas</h3>
+          <p>Buchas e molas de suspensão esportivas para maior estabilidade.</p>
+          <div class="preco">R$ 460,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img src="http://leopneus.com.br/wp-content/uploads/2021/10/TE37.png" alt="Roda TE37">
+
+          <h3>Rodas aro 18</h3>
+          <p>Rodas aro 18 de liga leve para visual e desempenho esportivo.</p>
+          <div class="preco">R$ 1.250,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img src="https://cf.shopee.com.br/file/sg-11134201-7rd3x-m7zj60xvqihh40" alt="Tela Multimídia 10 Polegadas" width="400" height="400">
+          <h3>Tela multimídia</h3>
+          <p>Tela touchscreen com funções GPS, Bluetooth e mídia integrada.</p>
+          <div class="preco">R$ 980,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img 
+    src="https://images.cws.digital/produtos/gg/26/40/kit-de-reparo-da-bomba-hidraulica-6344026-1553028663804.jpg" 
+    alt="Kit de Reparo da Bomba Hidráulica Tigercat 206308" 
+    width="450" 
+    height="300"
+  >
+          <h3>Kit bomba direção hidráulica</h3>
+          <p>Bomba hidráulica de direção para melhor controle e conforto.</p>
+          <div class="preco">R$ 720,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+           <img
+    src="https://images.tcdn.com.br/img/img_prod/150352/kit_pastilha_de_freio_dianteira_e_traseira_cruze_tracker_bosch_bb1101_bb1102_5302_1_f4dc7d0eb212c7597a428b72c8a2f01f.jpg"
+    alt="Kit de Pastilhas de Freio Dianteira e Traseira - Cruze/Tracker Bosch"
+    width="350"
+    height="318"
+  >
+          <h3>Kit pastilhas de freio</h3>
+          <p>Pastilhas de alta performance para maior segurança e durabilidade.</p>
+          <div class="preco">R$ 340,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img
+    src="https://31b93296e4855c6e.cdn.gocache.net/loja/imagens/full/filtro-de-ar-esportivo-race-chrome-black-race-rigido-rc040-oferta.png"
+    alt="Filtro de Ar Esportivo Race Chrome Black Race"
+    width="400"
+    height="300"
+  >
+          <h3>Filtro de ar esportivo</h3>
+          <p>Filtro que melhora a entrada de ar para maior potência do motor.</p>
+          <div class="preco">R$ 180,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img
+    src="https://31b93296e4855c6e.cdn.gocache.net/loja/imagens/full/abafador-luzian-la012-05.png"
+    alt="Abafador Escapamento Esportivo Luzian LA012 Samurai Burned Tip Inox 3.5 Pol"
+    width="400"
+    height="300"
+  >
+          <h3>Escapamento esportivo</h3>
+          <p>Escapamento que potencializa o som e o desempenho do veículo.</p>
+          <div class="preco">R$ 1.100,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+        <img
+    src="https://a-static.mlcdn.com.br/800x560/kit-4-pneu-pirelli-aro-18-235-55r18-104v-extra-load-scorpion-verde-all-season/lojahipervarejo/dcf5952f0075f3c59a1a0e57fe0910fc/0a63dac8c826f30d76a3dc57c68087d2.jpeg"
+    alt="Kit de 4 Pneus Pirelli Aro 18 Scorpion Verde All Season"
+    width="400"
+    height="400"
+  >
+          <h3>Pneus pirelli</h3>
+          <p>Pneus com alta aderência para melhor performance em curvas.</p>
+          <div class="preco">R$ 900,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+         <img
+    src="https://31b93296e4855c6e.cdn.gocache.net/loja/imagens/full/kit-volante-e-cubo-lotse-ring-camurca-tarja-amarela.png"
+    alt="Volante Esportivo Lotse Ring + Cubo para Volkswagen Brasília 77/82"
+    width="400"
+    height="300"
+  >
+          <h3>Volante esportivo</h3>
+          <p>Volante com acabamento em couro para melhor pegada e estilo.</p>
+          <div class="preco">R$ 450,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+        <img
+    src="https://cdn.awsli.com.br/800x800/2730/2730299/produto/318240791/fc66afebcf54a62229d4757c4fb64bfd-ywmo4980t9.png"
+    alt="Câmbio Forjado AP 1 a 4 Engate Rápido"
+    width="400"
+    height="400"
+  >
+          <h3>Kit câmbio manual forjado</h3>
+          <p>Kit para câmbio com maior resistência e troca mais rápida.</p>
+          <div class="preco">R$ 1.300,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+         <img
+    src="https://31b93296e4855c6e.cdn.gocache.net/loja/imagens/full/banco-concha-esportivo-driftmaster-logo-branco-oferta-01.png"
+    alt="Banco Concha Drift Master"
+    width="400"
+    height="300"
+  >
+          <h3>bancos concha</h3>
+          <p>banco do motorista no formado concha para voçe dirigir confortavel e como um piloto</p>
+          <div class="preco">R$ 550,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+        <img
+    src="https://images.tcdn.com.br/img/img_prod/666313/bateria_automotiva_moura_78ah_m78le_cx_alta_33_1_20181130103548.jpg"
+    alt="Bateria Automotiva Moura 78Ah Caixa Alta | M78 LE"
+    width="400"
+    height="391"
+  >
+          <h3>Bateria automotiva</h3>
+          <p>Bateria de alta durabilidade para garantir partidas rápidas.</p>
+          <div class="preco">R$ 480,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+<img
+    src="https://cdn.awsli.com.br/600x700/457/457262/produto/44298088/e7948b3dfc.jpg"
+    alt="Farol de Milha 27W LED Redondo Auxiliar Automotivo"
+    width="400"
+    height="370"
+  >
+          <h3>Farol LED</h3>
+          <p>Farol com iluminação LED para melhor visibilidade e estética.</p>
+          <div class="preco">R$ 720,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        <div class="produto">
+          <img
+    src="https://paulinhomotos.fbitsstatic.net/img/p/filtro-combustivel-titan-150-bros-flex-bico-fino-metal-leve-70530/257244.jpg?w=565&h=565&v=no-change&qs=ignore"
+    alt="Filtro de Combustível Titan 150 / Bros Flex (Bico Fino) Metal Leve"
+    width="400"
+    height="400"
+  >
+          <h3>Filtro de combustível</h3>
+          <p>Filtro para manter a qualidade do combustível e proteger o motor.</p>
+          <div class="preco">R$ 150,00</div>
+          <button class="btn-comprar">Comprar</button>
+        </div>
+        
+        <div class="avaliacao">
+  <span class="estrelas">
+    <span class="estrela" data-valor="1">☆</span>
+    <span class="estrela" data-valor="2">☆</span>
+    <span class="estrela" data-valor="3">☆</span>
+    <span class="estrela" data-valor="4">☆</span>
+    <span class="estrela" data-valor="5">☆</span>
+  </span>
+  <span class="comentario">Avalie nossos produtos!</span>
+</div>
+
+
+<style>
+  .estrelas {
+  user-select: none; /* evita seleção de texto ao clicar */
+}
+
+.estrela {
+  font-size: 50px; /* aumenta o tamanho da estrela */
+  cursor: pointer; /* muda o cursor para mãozinha */
+  margin: 0 5px; /* espaço entre as estrelas */
+  transition: color 0.2s;
+  color: gray;
+}
+
+.estrela:hover,
+.estrela:hover ~ .estrela {
+  color: gold; /* muda cor ao passar mouse */
+}
+
+.estrela.filled {
+  color: gold; /* estrelas preenchidas ficam douradas */
+}
+.avaliacao {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+.estrela {
+  color: gold;
+}
+</style>
+      </div> 
+      <section class="projetos-clientes container" id="projetos">
+  <h2>Projetos da Comunidade JDM</h2>
+  <div class="galeria-projetos">
+    <div class="projeto">
+   <img
+    src="https://carrosbemmontados.com.br/wp-content/uploads/2025/02/Nissan-350Z-e1739402743671.jpg"
+    alt="Nissan 350Z Personalizado"
+    width="400"
+    height="303"
+  >
+      <p>Nissan 350Z - Projeto Turbo 500cv 🔧</p>
+      
+    </div>
+    <div class="projeto">
+      <img src="https://via.placeholder.com/300x200" alt="Carro cliente 2">
+      <p>Honda Civic EK - Estilo JDM Clássico 🇯🇵</p>
+    </div>
+    <div class="projeto">
+      <img src="https://via.placeholder.com/300x200" alt="Carro cliente 3">
+      <p>Subaru WRX - Preparado para pista 🏁</p>
+    </div>
+  </div>
+</section>
+  <section class="blog-jdm container" id="blog">
+  <h2>Dicas & Notícias JDM</h2>
+  <div class="artigos-blog">
+    <div class="artigo">
+      <h3>Como turbinar seu carro legalmente no Brasil</h3>
+      <p>Saiba os passos para legalizar modificações e evitar multas...</p>
+      <a href="#" class="toggle-text">Leia mais</a>
+      <p class="extra-text" style="display:none; margin-top: 10px;">
+        Para turbinar seu carro legalmente no Brasil, você deve seguir algumas etapas essenciais. Primeiro, consulte as normas do CONTRAN e do INMETRO para garantir que as modificações atendem aos padrões de segurança e emissões. Em seguida, leve o veículo a um engenheiro credenciado para realizar uma avaliação técnica e emitir um laudo de aprovação. Após isso, será necessário registrar a modificação no Detran local para atualizar o documento do carro. Seguindo esse processo, você evita multas e problemas futuros, além de garantir a segurança e a confiabilidade do seu veículo.
+      </p>
+    </div>
+    <div class="artigo">
+      <h3>Guia: As melhores rodas para seu projeto</h3>
+      <p>Veja como escolher rodas de acordo com estilo e performance...</p>
+      <a href="#" class="toggle-text">Leia mais</a>
+      <p class="extra-text" style="display:none; margin-top: 10px;">
+        A escolha das rodas ideais para seu projeto envolve considerar o tamanho, o material e o design, além do impacto na performance do carro. Rodas maiores podem melhorar a estética, mas podem influenciar no conforto e consumo. Rodas de liga leve são mais leves e aumentam a agilidade do veículo, enquanto rodas de aço oferecem maior resistência e custo menor. Também é fundamental analisar o offset e a largura para evitar problemas na suspensão e alinhamento. Assim, você consegue aliar estilo e funcionalidade no seu projeto automotivo.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.artigos-blog {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.artigo {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.artigo h3 {
+  margin-bottom: 10px;
+}
+.artigo a {
+  color: #4CAF50;
+  font-weight: bold;
+  text-decoration: none;
+}
+.artigo a:hover {
+  text-decoration: underline;
+}
+</style>
+
+<section class="marcas-parceiras container">
+  <h2>Nossas Marcas Parceiras</h2>
+  <div class="carrossel-marcas">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/HKS_logo.svg" alt="HKS" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/TEIN_logo.svg" alt="TEIN" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/APR_Performance_logo.svg" alt="APR" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Mishimoto_logo.svg" alt="Mishimoto" />
+  </div>
+</section>
+
+<style>
+.carrossel-marcas {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  align-items: center;
+  padding: 10px 0;
+}
+.carrossel-marcas img {
+  height: 50px;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+.carrossel-marcas img:hover {
+  filter: grayscale(0%);
+}
+</style>
+
+    <section class="sobre" id="sobre">
+      <h1>Sobre Nós</h1>
+      <h3>A JDM Peças nasceu de uma paixão. Fundada no Brasil por entusiastas do universo automotivo japonês, a empresa surgiu com um objetivo claro: atender a um público que, por muito tempo, ficou sem opções confiáveis no mercado nacional — os apaixonados por carros importados, especialmente os icônicos modelos vindos do Japão.
+A ideia começou em uma pequena garagem, onde a dificuldade em encontrar peças específicas para carros JDM (Japanese Domestic Market) despertou mais do que frustração — acendeu um sonho. Um sonho de criar um espaço onde qualidade, originalidade e respeito ao cliente andassem lado a lado com conhecimento técnico e amor por tudo que envolve performance e cultura automotiva japonesa.
+Com muito trabalho, dedicação e conexões diretas com fornecedores no Japão, a JDM Peças cresceu. Hoje, oferecemos uma curadoria completa de peças e acessórios para modelos como Nissan Skyline, Honda Civic , Subaru Impreza, Toyota Supra, entre outros. Tudo com procedência garantida, atendimento especializado e aquele toque de quem realmente entende do que está falando.
+Mais do que vender peças, nós entregamos confiança. Sabemos que cada carro tem uma história, e queremos fazer parte da sua, seja em um projeto de restauração, preparação ou simplesmente manutenção de um clássico japonês.
+A JDM Peças é mais que uma loja: é um ponto de encontro entre apaixonados por máquinas e cultura. Se você vive esse mundo, esse é o seu lugar.
+</h3>
+<section class="colaboradores-section" id="colaboradores"></section>
+  <h2 class="colaboradores-title">Nossos colaboradores</h2>
+  <div class="colaboradores-grid">
+    <!-- Colaborador 1 -->
+    <div class="colaborador-card">
+      <img
+    src="https://blog.ulbra.br/wp-content/uploads/2022/05/Conhe%C3%A7a-mais-sobre-a-Engenharia-Mec%C3%A2nica-Automotiva.jpg"
+    alt="Engenharia Mecânica Automotiva"
+    width="430"
+    height="200"
+  >
+      <div class="colaborador-nome">Darian Velk</div>
+      <div class="colaborador-cargo"> Engenheiro de Motores de Alta Performance</div>
+    </div>
+
+    <!-- Colaborador 2 -->
+    <div class="colaborador-card">
+     <img
+    src="https://s2-autoesporte.glbimg.com/0JkuE9_4LXTRFZ4N6fg6KUl9Dp8=/0x0:1920x1280/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_cf9d035bf26b4646b105bd958f32089d/internal_photos/bs/2024/j/8/9TjBygREqW6Da3WNOY0g/ae-60-anos-alexandre-silvestre-2.jpg"
+    alt="Engenheiro Mecânico Trabalhando no Motor"
+    width=435"
+    height="200">
+  
+      <div class="colaborador-nome">Renzo Kael</div>
+      <div class="colaborador-cargo"> Piloto de Testes de Protótipos Automotivos</div>
+    </div>
+
+    <!-- Colaborador 3 -->
+    <div class="colaborador-card">
+     <img
+    src="https://rodapemania.com.br/wp-content/uploads/2020/02/designer-de-interiores-790x480.jpg"
+    alt="Designer de Interiores Trabalhando"
+    width="750"
+    height="200"
+  >
+      <div class="colaborador-nome">Mireya Solane</div>
+      <div class="colaborador-cargo"> Designer de Interiores Automotivos de Luxo</div>
+    </div>
+  </div>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    .nosso-espaco {
+      background-color: #fff;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .nosso-espaco h2 {
+      text-align: center;
+      font-size: 32px;
+      color: #333;
+    }
+
+    .nosso-espaco p {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .espaco-imagem {
+      display: block;
+      margin: 0 auto 30px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .mapa-falso {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .endereco {
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <section class="nosso-espaco">
+    <h2>Nosso Espaço</h2>
+    <p>
+      Pensado para oferecer conforto e inovação, nosso espaço conta com estrutura moderna,
+      ambiente climatizado e profissionais prontos para te atender da melhor forma.
+    </p>
+
+    <!-- Imagem ilustrativa do espaço -->
+      <img
+    src="https://s2-pegn.glbimg.com/4OxizdZMIKVfVysFQfL8dj0XfuA=/820x420/smart/filters:strip_icc()/s2.glbimg.com/z81sD4gXFJCiSad00SMoJiKOkXk=/600x0/filters:quality(70)/i.s3.glbimg.com/v1/AUTH_ba41d7b1ff5f48b28d3c5f84f30a06af/internal_photos/bs/2022/r/5/4VNpYrSDSKjOK2JaqBhg/jpg"
+    alt="Oficina mecânica bem equipada"
+    width="900"
+    height="420"
+  >
+   <head>
+  <meta charset="UTF-8">
+  <title>Mapa do Google Maps</title>
+  <style>
+    .mapa-fake-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .mapa-fake-container h2 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .mapa-fake {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .endereco {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+<div class="mapa-fake-container">
+    <h2>Nosso Endereço no maps</h2>
+    <img
+      src="https://www.freecodecamp.org/portuguese/news/content/images/2022/11/Google-maps-location.png"
+      alt="Marcadores no Google Maps"
+       width="700"
+    height="600">
+
+    
+  </div>
+
+</body>
+    <!-- Endereço -->
+    
+  </section>
+
+</body>
+
+    </section> 
+    <section class="contato" id="contato">
+      <h1>Contato</h1>
+      <h3>Email: contato@JDMpeças.com.br</h3>
+      <h3>WhatsApp: (11) 94002-8922</h3>
+      <h3>Endereço: Av Japão 1327 - São Paulo/SP</h3>
+    </section>
+  </div>
+  
+  <footer>
+    <p>&copy; 2025 JDMpeças. Todos os direitos reservados.</p>
+    <div class="footer-icons">
+      <a href="https://www.instagram.com/jdmpecas" target="_blank" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@jdmpecas" target="_blank" title="TikTok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://wa.me/5511940028922" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+  </footer>
+  <div id="cookie-consent" class="cookie-banner">
+  <p>
+    Usamos cookies para melhorar sua experiência em nosso site.
+    <a href="/politica-de-cookies" target="_blank">Saiba mais</a>.
+  </p>
+  <div class="cookie-buttons">
+    <button onclick="acceptCookies()">Aceitar todos</button>
+    <button onclick="declineCookies()">Recusar todos</button>
+  </div>
+</div>
+<script src="script.js"></script>
+<!-- Modal do Carrinho -->
+<div id="carrinho-modal" class="carrinho-modal">
+  <div class="carrinho-conteudo">
+    <h2>Seu Carrinho</h2>
+    <ul id="itens-carrinho"></ul>
+    <p id="total-carrinho">Total: R$ 0,00</p>
+    <button onclick="finalizarCompra()">Finalizar Compra</button>
+    <button onclick="fecharCarrinho()">Fechar</button>
+  </div>
+</div>
+</body>
+  
+</body>
+
+
+</html>
